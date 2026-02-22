@@ -1,0 +1,50 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+ Cart | ShopKart
+{% endblock title %}
+
+{% block content %}
+ 
+
+  <section class="bg-light py-4 my-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h4 class="mb-3">Cart Items</h4>
+          <hr style="border-color: #b8bfc2;">
+        </div>
+
+        <!-- Your item loop -->
+        <div class="row">
+         
+          <table class="table table-bordered">
+            <tr>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>Unit</th>
+                <th> Quantity</th>
+                <th>Amount</th>
+                <th>Remove</th>
+                </tr>
+                {% for item in cart %}
+          <tr>
+            <td><img src="{{item.product.product_image.url}}" height="75px" alt="{{item.product.name}}"></td>
+            <td>{{item.product.name}}</td>
+            <td>{{item.product.selling_price}}</td>
+            <td>{{item.product_qty}}</td>
+            <td>{{item.total_cost}}</td>
+            <td><form method="post" action="{% url 'remove_from_cart' item.id %}">
+                {% csrf_token %}
+                <a href="" onclick="return confirm('Are You Sure? To Remove')" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i>Remove</a>
+            </form></td>
+            </tr>
+
+          {% endfor %}
+
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock content %}

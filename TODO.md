@@ -1,0 +1,3 @@
+- [x] Modify buy_now function in shop/views.py to redirect with success message instead of JsonResponse
+- [x] Add messages display in product_details.html template
+- [ ] Test the buy_now flow to ensure success message is shown after purchase

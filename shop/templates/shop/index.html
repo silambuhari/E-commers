@@ -1,0 +1,41 @@
+{% extends 'shop/layouts/main.html' %}
+{% block title %}
+ShopKart | Online Shoping
+{% endblock title %}
+
+{% block content %} 
+
+<div class="container" style="margin-top:70px;">
+    <div class="row">
+        <div class="col-12">
+    {% include 'shop/inc/slider.html' %}        
+<div class="container " style="margin-top: 70px;">
+    <div class="row">
+        <div class="col-12">
+            <h4 class="mb-3">Latest Offers</h4>
+            <hr style="border-color: #b8bfc2;">
+<div class="row">
+            {% for item in items %}
+            <div class="col-md-4 col-lg-3">
+                <div class="card my-3">
+                    <img src="{{ item.product.product_image.url }}" class="card-img-top" alt="{{ item.product.name }}">
+                    <a href="{% url 'product_detail' item.category_name item.product.name %}" >
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ item.product.name }}</h5>
+                        <p class="card-text">
+                            <span class="float-start old_price"><s>${{ item.product.original_price  | stringformat:'d'}}</s></span>
+                            <span class="float-end fw-bold new_price">${{ item.product.selling_price | stringformat:'d'}}</span>
+                        </p>
+                       
+                    </div>
+                </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+</div>
+
+{% endblock content %}
